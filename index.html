@@ -1,30 +1,249 @@
+
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MUSE CODE POOL</title>
 <style>
-:root{--ink:#20231f;--muted:#777d74;--line:#e8e9e3;--paper:#fbfcf8;--green:#536c52;--pale:#edf2e9;--gold:#c5a66a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1080px;margin:auto;padding:0 26px}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-size:14px;font-weight:800;letter-spacing:2.6px}.tag{font-size:11px;color:var(--muted);letter-spacing:1.5px}.hero{text-align:center;padding:76px 0 48px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:3px;font-weight:700}.hero h1{font-size:clamp(32px,5vw,52px);letter-spacing:4px;margin:12px 0 4px;font-weight:650}.slogan{letter-spacing:3px;color:var(--green);font-size:12px}.desc{color:var(--muted);margin:16px auto 0;max-width:560px}.stats{display:flex;justify-content:center;gap:0;margin:34px auto 0;max-width:660px;border:1px solid var(--line);border-radius:14px;background:#fff}.stat{flex:1;padding:16px 8px}.stat+.stat{border-left:1px solid var(--line)}.num{font-size:25px;font-weight:650;color:var(--green)}.stat small{display:block;color:var(--muted);font-size:11px}.ticker{margin:0 auto 42px;max-width:820px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:14px 18px;overflow:hidden}.ticker-head{font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:8px}.ticker-track{display:flex;gap:42px;white-space:nowrap;animation:slide 22s linear infinite;color:#596456;font-size:13px}.ticker-track span:before{content:'✦';color:var(--gold);margin-right:9px}@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:700px;margin:0 auto 80px}.choice{border:1px solid var(--line);border-radius:18px;background:#fff;padding:30px 26px;text-align:left;transition:.2s}.choice:hover{border-color:#a9b8a3;transform:translateY(-2px)}.choice .icon{font-size:22px;color:var(--green)}.choice h2{font-size:19px;margin:12px 0 4px}.choice p{font-size:13px;color:var(--muted);margin:0 0 20px}.btn{border:0;border-radius:999px;padding:11px 21px;background:var(--green);color:white;font-size:13px}.btn.secondary{background:#fff;color:var(--green);border:1px solid #cbd5c5}.btn:disabled{opacity:.45;cursor:not-allowed}.page{display:none;padding:42px 0 80px;max-width:760px;margin:auto}.page.active{display:block}.back{border:0;background:none;color:var(--muted);padding:0;margin-bottom:20px}.page h2{font-size:27px;margin:0 0 7px}.lead{color:var(--muted);margin:0 0 25px;font-size:13px}.notice{background:#f3f5ef;border:1px solid #e4e9df;border-radius:12px;padding:15px 17px;color:#596456;font-size:12px;margin:18px 0 24px}.field{margin:18px 0}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}.field input{width:100%;border:1px solid #dfe3da;border-radius:10px;padding:13px 14px;background:#fff;outline:none}.field input:focus{border-color:var(--green)}.hint{font-size:11px;color:var(--muted);margin-top:6px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.result{display:none;border:1px solid var(--line);background:#fff;border-radius:13px;padding:18px;margin-top:20px}.result.show{display:block}.code{font-family:ui-monospace,monospace;letter-spacing:1px;font-size:18px;color:var(--green);word-break:break-all}.list{display:grid;gap:12px;margin-top:22px}.item{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);background:#fff;border-radius:13px;padding:17px 18px}.item .code{font-size:15px}.meta{font-size:11px;color:var(--muted);margin-top:4px}.pill{font-size:11px;border-radius:30px;padding:4px 9px;background:var(--pale);color:var(--green);white-space:nowrap}.footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:#9a9f96;font-size:11px}.modal-bg{display:none;position:fixed;inset:0;background:#20231f66;align-items:center;justify-content:center;padding:20px}.modal-bg.show{display:flex}.modal{max-width:410px;width:100%;background:#fff;border-radius:18px;padding:27px}.modal h3{margin:0 0 8px;font-size:20px}.modal p{font-size:13px;color:var(--muted)}.modal .actions{justify-content:flex-end}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#252a24;color:white;padding:10px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}@media(max-width:620px){.wrap{padding:0 18px}.hero{padding:55px 0 35px}.choices{grid-template-columns:1fr;margin-bottom:55px}.choice{padding:24px}.stats{margin-top:25px}.stat{padding:12px 4px}.num{font-size:21px}.item{align-items:flex-start}.item .btn{padding:9px 13px}}
+:root{--ink:#20231f;--muted:#777d74;--line:#e8e9e3;--paper:#fbfcf8;--green:#536c52;--pale:#edf2e9;--gold:#c5a66a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1080px;margin:auto;padding:0 26px}
+.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:15px}
+.brand{font-size:14px;font-weight:800;letter-spacing:2.6px}
+.tag{font-size:11px;color:var(--muted);letter-spacing:1.5px}
+.founder{text-align:right;font-size:12px;color:var(--muted)}
+.founder strong{color:var(--green);font-weight:600}
+.hero{text-align:center;padding:58px 0 28px}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:3px;font-weight:700}
+.hero h1{font-size:clamp(32px,5vw,52px);letter-spacing:4px;margin:12px 0 4px;font-weight:650}
+.slogan{letter-spacing:3px;color:var(--green);font-size:12px}
+.desc{color:var(--muted);margin:16px auto 0;max-width:560px}
+.stats{display:flex;justify-content:center;gap:0;margin:0 auto 34px;max-width:660px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.stat{flex:1;padding:16px 8px}
+.stat+.stat{border-left:1px solid var(--line)}
+.num{font-size:25px;font-weight:650;color:var(--green)}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.ticker{margin:0 auto 22px;max-width:820px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:14px 18px;overflow:hidden}
+.ticker-head{font-size:11px;color:var(--muted);letter-spacing:1px;margin-bottom:8px}
+.ticker-track{display:flex;gap:42px;white-space:nowrap;animation:slide 22s linear infinite;color:#596456;font-size:13px;width:max-content}
+.ticker-track span:before{content:'✦';color:var(--gold);margin-right:9px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 新增：邀请码滚动池，沿用原页面配色和边框风格 */
+.invite-pool{margin:0 auto 48px;max-width:820px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:14px 18px;overflow:hidden}
+.invite-pool-track{display:flex;gap:14px;white-space:nowrap;width:max-content;animation:slide 28s linear infinite}
+.invite-pool-track:hover,.ticker-track:hover{animation-play-state:paused}
+.pool-card{display:flex;align-items:center;gap:13px;border:1px solid var(--line);border-radius:10px;background:#fbfcf8;padding:10px 14px;min-width:220px}
+.pool-code{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.5px;color:var(--green)}
+.pool-left{font-size:11px;color:var(--muted)}
+.pool-empty{font-size:13px;color:var(--muted);padding:8px 0}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:700px;margin:0 auto 38px}
+.choice{border:1px solid var(--line);border-radius:18px;background:#fff;padding:30px 26px;text-align:left;transition:.2s}
+.choice:hover{border-color:#a9b8a3;transform:translateY(-2px)}
+.choice .icon{font-size:22px;color:var(--green)}
+.choice h2{font-size:19px;margin:12px 0 4px}
+.choice p{font-size:13px;color:var(--muted);margin:0 0 20px}
+.btn{border:0;border-radius:999px;padding:11px 21px;background:var(--green);color:white;font-size:13px}
+.btn.secondary{background:#fff;color:var(--green);border:1px solid #cbd5c5}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.page{display:none;padding:42px 0 80px;max-width:760px;margin:auto}
+.page.active{display:block}
+.back{border:0;background:none;color:var(--muted);padding:0;margin-bottom:20px}
+.page h2{font-size:27px;margin:0 0 7px}
+.lead{color:var(--muted);margin:0 0 25px;font-size:13px}
+.notice{background:#f3f5ef;border:1px solid #e4e9df;border-radius:12px;padding:15px 17px;color:#596456;font-size:12px;margin:18px 0 24px}
+.field{margin:18px 0}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+.field input{width:100%;border:1px solid #dfe3da;border-radius:10px;padding:13px 14px;background:#fff;outline:none}
+.field input:focus{border-color:var(--green)}
+.hint{font-size:11px;color:var(--muted);margin-top:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.result{display:none;border:1px solid var(--line);background:#fff;border-radius:13px;padding:18px;margin-top:20px}
+.result.show{display:block}
+.code{font-family:ui-monospace,monospace;letter-spacing:1px;font-size:18px;color:var(--green);word-break:break-all}
+.list{display:grid;gap:12px;margin-top:22px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:14px;border:1px solid var(--line);background:#fff;border-radius:13px;padding:17px 18px}
+.item .code{font-size:15px}
+.meta{font-size:11px;color:var(--muted);margin-top:4px}
+.pill{font-size:11px;border-radius:30px;padding:4px 9px;background:var(--pale);color:var(--green);white-space:nowrap}
+.footer{text-align:center;border-top:1px solid var(--line);padding:25px 18px;color:#9a9f96;font-size:11px}
+.footer p{margin:3px 0}
+.modal-bg{display:none;position:fixed;inset:0;background:#20231f66;align-items:center;justify-content:center;padding:20px}
+.modal-bg.show{display:flex}
+.modal{max-width:410px;width:100%;background:#fff;border-radius:18px;padding:27px}
+.modal h3{margin:0 0 8px;font-size:20px}
+.modal p{font-size:13px;color:var(--muted)}
+.modal .actions{justify-content:flex-end}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#252a24;color:white;padding:10px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}
+.toast.show{opacity:1}
+@media(max-width:620px){
+.wrap{padding:0 18px}
+.hero{padding:45px 0 25px}
+.choices{grid-template-columns:1fr;margin-bottom:30px}
+.choice{padding:24px}
+.stats{margin-bottom:25px}
+.stat{padding:12px 4px}
+.num{font-size:21px}
+.item{align-items:flex-start}
+.item .btn{padding:9px 13px}
+.top{gap:8px}
+.founder{font-size:11px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand">MUSE CODE POOL</div><div class="tag">FREE · COMMUNITY SHARING</div></header>
-<main id="home">
-<section class="hero"><div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div><h1>MUSE CODE POOL</h1><div class="slogan">SHARE TOGETHER · INVITE TOGETHER</div><p class="desc">一个免费、公开的 Muse 邀请码共享池。让暂时用不上的邀请名额，传递给正需要的人。</p>
-<div class="stats"><div class="stat"><div class="num" id="countCodes">08</div><small>当前可领取邀请码组数</small></div><div class="stat"><div class="num" id="countClaims">126</div><small>已发生领取操作</small></div><div class="stat"><div class="num" id="countSharers">32</div><small>参与分享者</small></div></div></section>
-<section class="ticker"><div class="ticker-head">THANK YOU, COMMUNITY CONTRIBUTORS · 感谢每一位接力分享者</div><div class="ticker-track"><span>林同学</span><span>匿名3982</span><span>Alex</span><span>小雨</span><span>匿名7615</span><span>陈先生</span><span>林同学</span><span>匿名3982</span><span>Alex</span><span>小雨</span><span>匿名7615</span><span>陈先生</span></div></section>
-<section class="choices"><article class="choice"><div class="icon">↗</div><h2>我是领取者</h2><p>浏览可用邀请码，确认后领取一组。</p><button class="btn" onclick="showPage('claim')">进入领取池</button></article><article class="choice"><div class="icon">＋</div><h2>我是邀请分享者</h2><p>分享暂时用不上的邀请名额，帮助下一位。</p><button class="btn secondary" onclick="showPage('share')">分享邀请码</button></article></section>
-</main>
-<section class="page" id="share"><button class="back" onclick="showPage('home')">← 返回首页</button><h2>分享邀请码</h2><p class="lead">感谢你愿意把邀请机会传递下去。</p><div class="notice">本共享池由社区自愿维护，完全免费，不接入 Muse 官方后台。系统记录的是领取操作，不代表邀请码实际使用成功或注册成功。请确认提交信息真实、准确。请勿提交你不愿公开分享的内容。</div>
-<div class="field"><label>展示名称（选填）</label><input id="sharerName" placeholder="例如：林同学 / Alex / 留空则生成匿名编号" maxlength="24"><div class="hint">留空时将生成类似「匿名3982」的独立随机编号。</div></div>
-<div class="field"><label>完整邀请码</label><input id="shareCode" placeholder="请输入完整邀请码" autocomplete="off"></div><div class="field"><label>当前剩余邀请次数</label><input id="shareCount" type="number" min="1" step="1" placeholder="例如：3"></div>
-<div class="actions"><button class="btn" onclick="submitShare()">提交并加入共享池</button></div><div class="result" id="shareResult"></div>
-<hr style="border:0;border-top:1px solid var(--line);margin:34px 0"><h2 style="font-size:20px">查询分享记录</h2><p class="lead">输入完整邀请码，可查看该邀请码的领取统计。此查询仅供查看，不提供修改或停止共享权限。</p><div class="field"><label>完整邀请码</label><input id="lookupCode" placeholder="输入你提交的完整邀请码"></div><button class="btn secondary" onclick="lookupShare()">查询统计</button><div class="result" id="lookupResult"></div></section>
-<section class="page" id="claim"><button class="back" onclick="showPage('home')">← 返回首页</button><h2>可领取邀请码</h2><p class="lead">当前展示按共享池规则排序的候选邀请码。每次确认领取将扣减一次名额。</p><div class="notice">请注意：确认领取后即记录一次领取操作并扣减一次剩余次数。即使之后未能成功使用，也不会自动返还。共享池不保证邀请码一定可用。</div><div class="list" id="codeList"></div><p class="hint" style="margin-top:18px">页面中的邀请码为演示数据；正式上线后将显示数据库中的实时记录。</p></section>
-</div><footer class="footer">MUSE CODE POOL · 免费共享 · 自愿参与</footer>
-<div class="modal-bg" id="modal"><div class="modal"><h3>确认领取这组邀请码？</h3><p>确认后将立即扣减一次剩余名额，并记录一次领取操作。即使未成功使用，也不会自动返还。</p><div class="actions"><button class="btn secondary" onclick="closeModal()">再想想</button><button class="btn" onclick="confirmClaim()">确认领取</button></div></div></div><div class="toast" id="toast"></div>
 
+<header class="top">
+  <div>
+    <div class="brand">MUSE CODE POOL</div>
+    <div class="tag">免费分享社区 · FREE · COMMUNITY SHARING</div>
+  </div>
+  <div class="founder">发起人：<strong>元宝爱吃芋圆</strong></div>
+</header>
+
+<main id="home">
+
+<section class="hero">
+  <div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div>
+  <h1>MUSE 邀请码互助池</h1>
+  <div class="slogan">SHARE TOGETHER · INVITE TOGETHER</div>
+  <p class="desc">一个免费、公开的 Muse 邀请码共享池。</p>
+</section>
+
+<!-- 两个入口提前，原有按钮样式和功能不变 -->
+<section class="choices">
+  <article class="choice">
+    <div class="icon">↗</div>
+    <h2>我要领取 Muse 邀请码</h2>
+    <p>浏览邀请码 · 一键领取</p>
+    <button class="btn" onclick="showPage('claim')">进入领取池</button>
+  </article>
+  <article class="choice">
+    <div class="icon">＋</div>
+    <h2>我要分享 Muse 邀请码</h2>
+    <p>分享我的邀请码 · 查看领取情况</p>
+    <button class="btn secondary" onclick="showPage('share')">分享邀请码</button>
+  </article>
+</section>
+
+<p class="hint" style="text-align:center;margin:-20px 0 30px">
+  免费共享 · 自愿分享 · 领取结果以实际使用为准
+</p>
+
+<!-- 首页实时统计 -->
+<div class="stats">
+  <div class="stat">
+    <div class="num" id="countCodes">0</div>
+    <small>当前可领取次数</small>
+  </div>
+  <div class="stat">
+    <div class="num" id="countClaims">0</div>
+    <small>已发生领取操作</small>
+  </div>
+  <div class="stat">
+    <div class="num" id="countSharers">0</div>
+    <small>参与分享者</small>
+  </div>
+</div>
+
+<!-- 感谢分享者跑马灯 -->
+<section class="ticker">
+  <div class="ticker-head">
+    THANK YOU, COMMUNITY CONTRIBUTORS · 感谢每一位接力分享者
+  </div>
+  <div class="ticker-track" id="contributorTicker">
+    <span>正在加载分享者...</span>
+  </div>
+</section>
+
+<!-- 新增：真实邀请码滚动展示池 -->
+<section class="invite-pool">
+  <div class="ticker-head">
+    MUSE INVITE POOL · 邀请码共享池
+  </div>
+  <div class="invite-pool-track" id="invitePoolTrack">
+    <span class="pool-empty">正在加载共享邀请码...</span>
+  </div>
+</section>
+
+</main>
+
+<!-- 分享者页面 -->
+<section class="page" id="share">
+<button class="back" onclick="showPage('home')">← 返回首页</button>
+<h2>分享邀请码</h2>
+<p class="lead">感谢你愿意把邀请机会传递下去。</p>
+<div class="notice">本共享池由社区自愿维护，完全免费，不接入 Muse 官方后台。系统记录的是领取操作，不代表邀请码实际使用成功或注册成功。请确认提交信息真实、准确。请勿提交你不愿公开分享的内容。</div>
+
+<div class="field">
+<label>展示名称（选填）</label>
+<input id="sharerName" placeholder="例如：林同学 / Alex / 留空则生成匿名编号" maxlength="24">
+<div class="hint">留空时将生成类似「匿名3982」的独立随机编号。</div>
+</div>
+
+<div class="field">
+<label>完整邀请码</label>
+<input id="shareCode" placeholder="请输入完整邀请码" autocomplete="off">
+</div>
+
+<div class="field">
+<label>当前剩余邀请次数</label>
+<input id="shareCount" type="number" min="1" step="1" placeholder="例如：3">
+</div>
+
+<div class="actions">
+<button class="btn" onclick="submitShare()">提交并加入共享池</button>
+</div>
+<div class="result" id="shareResult"></div>
+
+<hr style="border:0;border-top:1px solid var(--line);margin:34px 0">
+<h2 style="font-size:20px">查询分享记录</h2>
+<p class="lead">输入完整邀请码，可查看该邀请码的领取统计。此查询仅供查看，不提供修改或停止共享权限。</p>
+<div class="field">
+<label>完整邀请码</label>
+<input id="lookupCode" placeholder="输入你提交的完整邀请码">
+</div>
+<button class="btn secondary" onclick="lookupShare()">查询统计</button>
+<div class="result" id="lookupResult"></div>
+</section>
+
+<!-- 领取者页面 -->
+<section class="page" id="claim">
+<button class="back" onclick="showPage('home')">← 返回首页</button>
+<h2>可领取邀请码</h2>
+<p class="lead">当前展示按共享池规则排序的候选邀请码。每次确认领取将扣减一次名额。</p>
+<div class="notice">请注意：确认领取后即记录一次领取操作并扣减一次剩余次数。即使之后未能成功使用，也不会自动返还。共享池不保证邀请码一定可用。</div>
+<div class="list" id="codeList"></div>
+</section>
+
+</div>
+
+<footer class="footer">
+  <strong>欢迎参与 Muse 邀请码共享计划！</strong>
+  <p>本平台完全免费，不收取任何费用。</p>
+  <p>本平台不与 Muse 官方邀请码后台对接。</p>
+  <p>领取、分享结果以实际使用为准。</p>
+  <p style="margin-top:12px">MUSE CODE POOL · 免费共享 · 自愿参与</p>
+</footer>
+
+<div class="modal-bg" id="modal">
+  <div class="modal">
+    <h3>确认领取这组邀请码？</h3>
+    <p>确认后将立即扣减一次剩余名额，并记录一次领取操作。即使未成功使用，也不会自动返还。</p>
+    <div class="actions">
+      <button class="btn secondary" onclick="closeModal()">再想想</button>
+      <button class="btn" onclick="confirmClaim()">确认领取</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -32,7 +251,6 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 // Supabase 连接
 const SUPABASE_URL = 'https://dekithxfifsfhdcwsjgm.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_9q5waUtQ5bTHcYB8-bHVIA_x8o3zNVk';
-
 const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // 页面状态
@@ -41,7 +259,6 @@ let selected = null;
 let pendingRequestId = null;
 let claiming = false;
 
-// 获取或创建当前浏览器的匿名 ID
 function getClaimantId() {
     let id = localStorage.getItem('muse_claimant_id');
     if (!id) {
@@ -78,14 +295,12 @@ function showPage(id) {
     });
 
     if (id === 'claim') loadCandidates();
-
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function openModal(i) {
     selected = candidates[i];
     if (!selected) return;
-
     pendingRequestId = crypto.randomUUID();
     document.getElementById('modal').classList.add('show');
 }
@@ -115,7 +330,7 @@ async function loadHomeStats() {
         data.contributors ?? 0;
 }
 
-// 贡献者走马灯
+// 贡献者走马灯：读取真实分享者名称
 async function loadContributors() {
     const { data, error } = await supabase.rpc('get_contributors');
 
@@ -124,7 +339,7 @@ async function loadContributors() {
         return;
     }
 
-    const track = document.querySelector('.ticker-track');
+    const track = document.getElementById('contributorTicker');
     if (!track) return;
 
     if (!data || data.length === 0) {
@@ -132,12 +347,45 @@ async function loadContributors() {
         return;
     }
 
-    // 复制一遍，保持原来的循环走马灯视觉效果
     const names = [...data, ...data];
 
     track.innerHTML = names.map(item =>
         `<span>${escapeHtml(item.contributor_name)}</span>`
     ).join('');
+}
+
+// 新增：邀请码滚动池，读取真实脱敏候选数据
+async function loadInvitePool() {
+    const track = document.getElementById('invitePoolTrack');
+    if (!track) return;
+
+    track.innerHTML = '<span class="pool-empty">正在加载共享邀请码...</span>';
+
+    const { data, error } = await supabase.rpc('get_invite_candidates');
+
+    if (error) {
+        console.error('邀请码展示池读取失败：', error);
+        track.innerHTML = '<span class="pool-empty">暂时无法读取共享池，请稍后再试。</span>';
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        track.innerHTML = '<span class="pool-empty">目前暂无可展示的邀请码，欢迎分享者加入。</span>';
+        return;
+    }
+
+    // 复制一遍数据，实现无缝循环滚动
+    const items = [...data, ...data];
+
+    track.innerHTML = items.map(item => `
+        <div class="pool-card">
+            <div>
+                <div class="pool-code">${escapeHtml(item.masked_code)}</div>
+                <div class="pool-left">剩余 ${Number(item.remaining_count)} 次</div>
+            </div>
+            <span class="pill">可领取</span>
+        </div>
+    `).join('');
 }
 
 // 领取候选列表
@@ -154,7 +402,6 @@ async function loadCandidates() {
     }
 
     candidates = data || [];
-
     renderList();
 }
 
@@ -171,9 +418,7 @@ function renderList() {
         <div class="item">
             <div>
                 <div class="code">${escapeHtml(x.masked_code)}</div>
-                <div class="meta">
-                    剩余 ${Number(x.remaining_count)} 次
-                </div>
+                <div class="meta">剩余 ${Number(x.remaining_count)} 次</div>
             </div>
             <div style="display:flex;align-items:center;gap:10px">
                 <span class="pill">可领取</span>
@@ -183,7 +428,7 @@ function renderList() {
     `).join('');
 }
 
-// 确认领取：只有数据库扣减成功才显示完整邀请码
+// 确认领取
 async function confirmClaim() {
     if (claiming || !selected || !pendingRequestId) return;
 
@@ -203,6 +448,7 @@ async function confirmClaim() {
             toast(data?.message || '领取失败，请刷新列表');
             await loadCandidates();
             await loadHomeStats();
+            await loadInvitePool();
             return;
         }
 
@@ -237,12 +483,12 @@ async function confirmClaim() {
         document.getElementById('codeList').prepend(box);
 
         await loadHomeStats();
+        await loadInvitePool();
         await copyCode(fullCode);
 
     } catch (e) {
         console.error('领取请求失败：', e);
         toast('网络请求失败，请检查网络后重试');
-        // 保留本次请求编号，便于同一次请求重试
     } finally {
         claiming = false;
     }
@@ -269,7 +515,6 @@ async function submitShare() {
         return;
     }
 
-    // 留空时生成匿名编号
     const alias = nameInput ||
         ('匿名' + Math.floor(1000 + Math.random() * 9000));
 
@@ -297,9 +542,7 @@ async function submitShare() {
         <b>邀请码提交成功！</b>
         <p>展示名称：${escapeHtml(alias)}</p>
         <p>初始剩余次数：${count}</p>
-        <p class="hint">
-            感谢你参与 Muse 邀请码接力分享！
-        </p>
+        <p class="hint">感谢你参与 Muse 邀请码接力分享！</p>
     `;
 
     document.getElementById('shareCode').value = '';
@@ -310,9 +553,10 @@ async function submitShare() {
 
     await loadHomeStats();
     await loadContributors();
+    await loadInvitePool();
 }
 
-// 分享者查询自己的邀请码统计
+// 分享者查询邀请码统计
 async function lookupShare() {
     const code = document.getElementById('lookupCode').value.trim();
 
@@ -361,7 +605,7 @@ async function lookupShare() {
     `;
 }
 
-// 将原页面按钮使用的函数暴露给 HTML
+// 暴露给 HTML 按钮使用的函数
 Object.assign(window, {
     showPage,
     toast,
@@ -374,12 +618,13 @@ Object.assign(window, {
     lookupShare
 });
 
-// 页面加载后读取数据库数据
+// 页面加载后读取数据库
 await Promise.all([
     loadHomeStats(),
-    loadContributors()
+    loadContributors(),
+    loadInvitePool()
 ]);
 
 </script>
-
-</body></html>
+</body>
+</html>
